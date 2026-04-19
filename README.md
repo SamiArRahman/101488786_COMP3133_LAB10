@@ -81,10 +81,3 @@ Reference:
 
 - https://dev.to/chintanonweb/angular-state-management-a-comparison-of-the-different-options-available-100e
 
-## Submission reminder
-
-- Take screenshots of the running app for `TEST`, `UAT`, and `PROD`
-- Take screenshots of the key source files such as `angular.json` and `src/environments/*`
-- Remove `node_modules` before creating the zip file
-- Upload screenshots separately, not inside the project zip
-- Push the project to GitHub and include your repository link in the submission
