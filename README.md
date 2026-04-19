@@ -65,17 +65,6 @@ When you switch configurations, the dashboard updates the following values:
 
 This proves the Angular CLI file replacement is working correctly.
 
-## State management learning note
-
-The interactive checklist in the demo uses an Angular `signal` for small, local UI state.
-That fits this assignment well because the state is only needed inside one component.
-
-Based on the state management article below, a practical rule of thumb is:
-
-- use component state or signals for small local interactions
-- use a shared service with RxJS for cross-component data sharing
-- use a store library such as NgRx when the app becomes large, event-heavy, or needs
-  strict predictability
 
 Reference:
 
