@@ -1,0 +1,142 @@
+<main class="page-shell" [attr.data-env]="environmentClass">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">COMP3133 Lab 10</p>
+      <h1 data-testid="page-title">{{ title }}</h1>
+      <p class="intro">
+        This demo shows how Angular CLI swaps environment files at build time for TEST,
+        UAT, and PROD.
+      </p>
+
+      <div class="status-row">
+        <span class="status-pill status-pill--current">
+          Active build:
+          <strong data-testid="active-environment">{{ environment.name }}</strong>
+        </span>
+        <span class="status-pill">{{ environment.heading }}</span>
+        <span class="status-pill">
+          {{ environment.production ? 'Production mode enabled' : 'Non-production mode' }}
+        </span>
+      </div>
+    </div>
+
+    <article class="hero-panel">
+      <p class="panel-label">Current environment</p>
+      <h2>{{ environment.name }}</h2>
+      <p class="panel-copy">{{ environment.banner }}</p>
+
+      <dl class="fact-grid">
+        @for (fact of environmentFacts; track fact.label) {
+          <div class="fact-card">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <p class="kicker">Environment comparison</p>
+      <h2>One Angular codebase, three deployment targets</h2>
+      <p>
+        Angular uses file replacement so the imported
+        <code>src/environments/environment.ts</code> resolves to the correct values for each
+        target.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      @for (item of environments; track item.name) {
+        <article class="env-card" [class.is-current]="item.name === environment.name">
+          <div class="env-card__header">
+            <span class="env-card__name">{{ item.name }}</span>
+            @if (item.name === environment.name) {
+              <span class="env-card__chip">Current build</span>
+            }
+          </div>
+
+          <h3>{{ item.heading }}</h3>
+          <p>{{ item.banner }}</p>
+
+          <div class="env-card__detail">
+            <span>API URL</span>
+            <strong>{{ item.apiUrl }}</strong>
+          </div>
+          <div class="env-card__detail">
+            <span>Support</span>
+            <strong>{{ item.supportEmail }}</strong>
+          </div>
+          <div class="env-card__detail">
+            <span>Release gate</span>
+            <strong>{{ item.approvalFlow }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section section--two-up">
+    <article class="info-card">
+      <p class="kicker">CLI commands</p>
+      <h2>Serve or build each environment on demand</h2>
+
+      <div class="command-list">
+        @for (command of commands; track command.label) {
+          <div class="command-row">
+            <span>{{ command.label }}</span>
+            <code>{{ command.value }}</code>
+          </div>
+        }
+      </div>
+
+      <p class="small-note">
+        Build-time environment switching is not a runtime toggle. To see another target, run a
+        different Angular CLI configuration.
+      </p>
+    </article>
+
+    <article class="info-card">
+      <p class="kicker">State management note</p>
+      <h2>Signals are enough for local demo state</h2>
+      <p class="small-note">
+        The checklist below uses an Angular signal for local UI state. For larger apps, a shared
+        service with RxJS or a store such as NgRx may be a better fit.
+      </p>
+
+      <div class="progress-panel">
+        <strong>{{ completedSteps() }}/{{ deploymentChecklist().length }}</strong>
+        <span>submission steps checked</span>
+      </div>
+
+      <div class="checklist">
+        @for (item of deploymentChecklist(); track item.label; let index = $index) {
+          <label class="check-item">
+            <input
+              type="checkbox"
+              [checked]="item.done"
+              (change)="toggleChecklist(index)"
+            />
+            <span>{{ item.label }}</span>
+          </label>
+        }
+      </div>
+    </article>
+  </section>
+
+  <section class="section section--resources">
+    <div class="section-heading">
+      <p class="kicker">References</p>
+      <h2>Helpful reading used for this setup</h2>
+    </div>
+
+    <div class="resource-links">
+      @for (resource of resources; track resource.label) {
+        <a [href]="resource.href" target="_blank" rel="noopener">
+          {{ resource.label }}
+        </a>
+      }
+    </div>
+  </section>
+</main>
